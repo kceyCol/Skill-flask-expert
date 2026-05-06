@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TaskFlow Local{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <h1>TaskFlow</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">📥 Inbox</a></li>
+            <li><a href="/hoje" class="{% if request.path == '/hoje' %}active{% endif %}">⭐ Hoje</a></li>
+            <li><a href="/semana" class="{% if request.path == '/semana' %}active{% endif %}">📅 Semana</a></li>
+            <li><a href="/projetos" class="{% if request.path == '/projetos' %}active{% endif %}">📁 Projetos</a></li>
+        </ul>
+    </nav>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

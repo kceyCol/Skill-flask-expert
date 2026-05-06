@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Projetos - TaskFlow Local{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Projetos</h2>
+    <button id="new-project-btn" class="btn-primary">+ Novo Projeto</button>
+</div>
+<div class="filters">
+    <label><input type="checkbox" id="show-archived"> Mostrar arquivados</label>
+</div>
+<div id="projects-list" class="projects-grid"></div>
+<div id="project-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3 id="project-modal-title">Novo Projeto</h3>
+        <input type="hidden" id="project-id">
+        <label>Nome</label>
+        <input type="text" id="project-nome">
+        <label>Descrição</label>
+        <textarea id="project-descricao"></textarea>
+        <label>Área</label>
+        <select id="project-area"></select>
+        <label>Status</label>
+        <select id="project-status">
+            <option value="ativo">Ativo</option>
+            <option value="arquivado">Arquivado</option>
+        </select>
+        <label>Nota</label>
+        <textarea id="project-nota"></textarea>
+        <div class="modal-actions">
+            <button id="save-project" class="btn-primary">Salvar</button>
+            <button id="close-project-modal" class="btn-secondary">Cancelar</button>
+            <button id="delete-project" class="btn-danger">Excluir</button>
+        </div>
+    </div>
+</div>
+<div id="project-detail-modal" class="modal hidden">
+    <div class="modal-content wide">
+        <h3 id="detail-title"></h3>
+        <p id="detail-descricao" class="text-muted"></p>
+        <label>Nota do Projeto</label>
+        <textarea id="detail-nota"></textarea>
+        <h4>Tarefas do Projeto</h4>
+        <div id="detail-tasks" class="task-list"></div>
+        <div class="modal-actions">
+            <button id="save-detail-nota" class="btn-primary">Salvar Nota</button>
+            <button id="close-detail-modal" class="btn-secondary">Fechar</button>
+            <button id="delete-detail-project" class="btn-danger">Excluir Projeto e Tarefas</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

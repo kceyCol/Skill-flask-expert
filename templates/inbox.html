@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Inbox - TaskFlow Local{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>Inbox</h2>
+    <p>Capture rapidamente novas tarefas</p>
+</div>
+<div class="quick-add">
+    <input type="text" id="quick-task-input" placeholder="Digite uma tarefa e pressione Enter...">
+    <button id="quick-task-btn" class="btn-primary">Adicionar</button>
+</div>
+<div class="filters">
+    <input type="text" id="search-input" placeholder="🔍 Buscar tarefas...">
+</div>
+<div id="inbox-list" class="task-list">
+    <p class="empty-state">Nenhuma tarefa na Inbox</p>
+</div>
+<div id="task-modal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Editar Tarefa</h3>
+        <input type="hidden" id="task-id">
+        <label>Título</label>
+        <input type="text" id="task-titulo">
+        <label>Descrição</label>
+        <textarea id="task-descricao"></textarea>
+        <label>Projeto</label>
+        <select id="task-projeto"></select>
+        <label>Status</label>
+        <select id="task-status">
+            <option value="inbox">Inbox</option>
+            <option value="proxima">Próxima</option>
+            <option value="em_andamento">Em Andamento</option>
+            <option value="aguardando">Aguardando</option>
+            <option value="concluida">Concluída</option>
+        </select>
+        <label>Prioridade</label>
+        <select id="task-prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+            <option value="urgente">Urgente</option>
+        </select>
+        <label>Vencimento</label>
+        <input type="date" id="task-due">
+        <div class="modal-actions">
+            <button id="save-task" class="btn-primary">Salvar</button>
+            <button id="close-modal" class="btn-secondary">Cancelar</button>
+            <button id="delete-task" class="btn-danger">Excluir</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
